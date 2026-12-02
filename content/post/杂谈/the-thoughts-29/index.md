@@ -13,4 +13,4 @@ tags:
 
 小朋友你究竟是怎么了，你还会自己思考着用自己的思路解决问题吗？为什么还要一脸享受地被别人牵着鼻子走，为什么呢。
 
-*purticra @ RupricaT*
+*purticra @ RupricaT*  
