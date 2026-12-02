@@ -1,0 +1,19 @@
+{{- $pages := .Pages -}}
+{{- if .IsHome -}}
+    {{- $pages = where site.RegularPages "Type" "in" site.Params.mainSections -}}
+{{- else if .IsSection -}}
+    {{- $pages = .RegularPagesRecursive -}}
+{{- end -}}
+{{- range $pages.GroupByDate "2006" }}
+<h3 class="year">{{ .Key }}</h3>
+<ul id="posts">
+    {{- range .Pages }}
+    <li>
+        <a href="{{ .RelPermalink }}">
+            {{ .Title }}
+            <small><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time></small>
+        </a>
+    </li>
+    {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,74 @@
+{{ define "main" }}
+<header id="list-header">
+    <h1>{{ .Title }}</h1>
+</header>
+<form id="search-form" action="" role="search">
+    <input id="search-input" type="search" name="q" placeholder="输入关键词..." autocomplete="off" autofocus>
+</form>
+<p id="search-status" class="post-meta"></p>
+<ul id="search-results"></ul>
+<noscript><p>搜索需要启用 JavaScript。</p></noscript>
+<script>
+(function () {
+    const indexURL = {{ (.OutputFormats.Get "json").RelPermalink }};
+    const input = document.getElementById("search-input");
+    const status = document.getElementById("search-status");
+    const list = document.getElementById("search-results");
+    let data = null;
+
+    function esc(s) {
+        return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function mark(text, words) {
+        let out = esc(text);
+        words.forEach(w => {
+            const re = new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+            out = out.replace(re, m => "<mark>" + m + "</mark>");
+        });
+        return out;
+    }
+    function snippet(content, word) {
+        const i = content.toLowerCase().indexOf(word);
+        if (i < 0) return content.slice(0, 80);
+        const start = Math.max(0, i - 30);
+        return (start > 0 ? "…" : "") + content.slice(start, i + 60) + "…";
+    }
+    function run() {
+        const q = input.value.trim();
+        list.innerHTML = "";
+        if (!q) { status.textContent = ""; return; }
+        const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+        const hits = data.filter(p => {
+            const hay = (p.title + " " + p.description + " " + p.content).toLowerCase();
+            return words.every(w => hay.includes(w));
+        });
+        status.textContent = "共 " + hits.length + " 个结果";
+        hits.forEach(p => {
+            const li = document.createElement("li");
+            li.innerHTML = '<a href="' + p.permalink + '">' + mark(p.title, words) +
+                ' <small>' + p.date + '</small></a><p class="search-snippet">' +
+                mark(snippet(p.content, words[0]), words) + '</p>';
+            list.appendChild(li);
+        });
+    }
+    fetch(indexURL).then(r => r.json()).then(json => {
+        data = json;
+        const q = new URLSearchParams(location.search).get("q");
+        if (q) input.value = q;
+        run();
+    });
+    let timer;
+    input.addEventListener("input", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+            if (!data) return;
+            const url = new URL(location.href);
+            input.value ? url.searchParams.set("q", input.value) : url.searchParams.delete("q");
+            history.replaceState(null, "", url);
+            run();
+        }, 200);
+    });
+    document.getElementById("search-form").addEventListener("submit", e => e.preventDefault());
+})();
+</script>
+{{ end }}

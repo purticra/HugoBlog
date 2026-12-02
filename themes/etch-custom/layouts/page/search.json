@@ -1,0 +1,5 @@
+{{- $result := slice -}}
+{{- range where site.RegularPages "Type" "in" site.Params.mainSections -}}
+    {{- $result = $result | append (dict "title" .Title "date" (.Date.Format "2006.01.02") "permalink" .RelPermalink "description" .Description "content" .Plain) -}}
+{{- end -}}
+{{- jsonify $result -}}

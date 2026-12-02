@@ -1,0 +1,10 @@
+<footer id="footer">
+    <p>
+        {{ with .Site.Menus.social }}{{ range . }}<a href="{{ .URL }}"{{ if strings.HasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a> {{ end }}{{ end }}
+    </p>
+    <p>
+        &copy; {{ with .Site.Params.footer.since }}{{ . }} - {{ end }}{{ now.Year }} {{ .Site.Copyright }}
+        · 主题 <a href="https://github.com/LukasJoswiak/etch" target="_blank" rel="noopener">Etch</a>
+    </p>
+    {{ with .Site.Params.footer.customText }}<p>{{ . | safeHTML }}</p>{{ end }}
+</footer>

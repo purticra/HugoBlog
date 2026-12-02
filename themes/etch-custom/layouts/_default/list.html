@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- if not .IsHome }}
+<header id="list-header">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+    <p class="post-meta">共 {{ len .RegularPagesRecursive }} 篇</p>
+</header>
+{{- end }}
+{{ .Content }}
+{{- partial "posts.html" . -}}
+{{ end }}

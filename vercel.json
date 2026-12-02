@@ -3,5 +3,6 @@
     "env": {
       "HUGO_VERSION": "0.151.0"
     }
-  }
+  },
+  "buildCommand": "hugo --gc --minify"
 }

@@ -1,0 +1,17 @@
+{{ define "main" }}
+<header id="list-header">
+    <h1>{{ index (dict "categories" "分类" "tags" "标签") .Data.Plural | default .Title }}</h1>
+</header>
+<ul id="terms">
+{{- range .Data.Terms.ByCount }}
+    {{- $term := .Page }}
+    <li>
+        <a href="{{ $term.RelPermalink }}">
+            {{ with $term.Params.style }}<span class="dot" style="background-color: {{ .background | safeCSS }};"></span>{{ end }}{{ $term.LinkTitle }}
+            <small>{{ .Count }} 篇</small>
+        </a>
+        {{ with $term.Description }}<div class="term-description">{{ . }}</div>{{ end }}
+    </li>
+{{- end }}
+</ul>
+{{ end }}

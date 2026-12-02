@@ -1,0 +1,11 @@
+<ul id="links">
+{{- range .Params.links }}
+    <li>
+        <a href="{{ .website }}" target="_blank" rel="noopener">
+            {{- with .image }}{{ $src := . }}{{ with $.Resources.GetMatch . }}{{ $src = .RelPermalink }}{{ end }}<img src="{{ $src }}" alt="" loading="lazy">{{ end -}}
+            <span class="link-title">{{ .title }}</span>
+            <small>{{ .description | default .website }}</small>
+        </a>
+    </li>
+{{- end }}
+</ul>

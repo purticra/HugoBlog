@@ -1,0 +1,11 @@
+[posts.title]
+other = "文章"
+
+[posts.date]
+other = "2006.01.02"
+
+[post.created]
+other = "2006.01.02"
+
+[post.updated]
+other = "更新于 2006.01.02"

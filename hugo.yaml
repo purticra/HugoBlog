@@ -1,6 +1,9 @@
 baseurl: https://journal.purticra.icu/
 languageCode: zh-cn
-theme: hugo-theme-stack
+# Default theme. Stack: build with `-e stack` (see config/stack/hugo.yaml)
+theme:
+    - etch-custom
+    - etch
 title: RupricaT
 copyright: "@purticra"
 

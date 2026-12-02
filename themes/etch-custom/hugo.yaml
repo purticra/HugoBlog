@@ -1,0 +1,5 @@
+# Site-specific layer on top of Etch. Used as: theme: [etch-custom, etch]
+params:
+    description: "@purticra的博客站"
+    dark: auto
+    highlight: true

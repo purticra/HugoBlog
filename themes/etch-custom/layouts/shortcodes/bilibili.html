@@ -1,0 +1,13 @@
+{{- $vid := .Get 0 -}}
+{{- $p := default 1 (.Get 1) -}}
+{{- $q := "" -}}
+{{- if strings.HasPrefix (lower $vid) "av" -}}
+    {{- $q = querify "aid" (strings.TrimPrefix "av" (lower $vid)) -}}
+{{- else if strings.HasPrefix (lower $vid) "bv" -}}
+    {{- $q = querify "bvid" $vid -}}
+{{- else -}}
+    {{- errorf "bilibili shortcode: invalid video id %q in %s" $vid .Page.File.Path -}}
+{{- end -}}
+<div class="video-wrapper">
+    <iframe src="https://player.bilibili.com/player.html?{{ $q | safeURL }}&{{ querify "page" $p "high_quality" 1 "as_wide" 1 "autoplay" 0 | safeURL }}" scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy"></iframe>
+</div>

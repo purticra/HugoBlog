@@ -1,0 +1,2 @@
+# hugo -e stack / hugo server -e stack
+theme: hugo-theme-stack

@@ -1,0 +1,21 @@
+{{- with .Site.Params.comments.giscus -}}
+<section id="comments">
+<script
+    src="https://giscus.app/client.js"
+    data-repo="{{ .repo }}"
+    data-repo-id="{{ .repoID }}"
+    data-category="{{ .category }}"
+    data-category-id="{{ .categoryID }}"
+    data-mapping="{{ default `pathname` .mapping }}"
+    data-strict="{{ default 0 .strict }}"
+    data-reactions-enabled="{{ default 1 .reactionsEnabled }}"
+    data-emit-metadata="{{ default 0 .emitMetadata }}"
+    data-input-position="{{ default `top` .inputPosition }}"
+    data-theme="{{ default `preferred_color_scheme` .theme }}"
+    data-lang="{{ default `zh-CN` .lang }}"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+</section>
+{{- end -}}

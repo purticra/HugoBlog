@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{- $isPost := in site.Params.mainSections .Type -}}
+<article>
+    {{- if $isPost }}{{ with .Params.image }}{{ with $.Resources.GetMatch . }}
+    {{- $img := . }}{{ if gt .Width 1200 }}{{ $img = .Resize "1200x" }}{{ end }}
+    <img class="cover" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Title }}">
+    {{- end }}{{ end }}{{ end }}
+    <header id="post-header">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+        {{- if $isPost }}
+        <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date | time.Format (site.Params.dateFormat.published | default "2006.01.02") }}</time>
+            {{- if .Params.readingTime | default site.Params.article.readingTime }}
+            <span>· 约 {{ .ReadingTime }} 分钟</span>
+            {{- end }}
+            {{- range .GetTerms "categories" }}
+            <a class="category" href="{{ .RelPermalink }}"{{ with .Params.style }} style="background-color: {{ .background | safeCSS }}; color: {{ .color | safeCSS }};"{{ end }}>{{ .LinkTitle }}</a>
+            {{- end }}
+        </div>
+        {{- end }}
+    </header>
+
+    {{- if and $isPost (.Params.toc | default site.Params.article.toc) (gt (len .Fragments.HeadingsMap) 1) }}
+    <details id="toc">
+        <summary>目录</summary>
+        {{ .TableOfContents }}
+    </details>
+    {{- end }}
+
+    {{ .Content }}
+
+    {{- with .Params.links }}{{ partial "links.html" $ }}{{ end }}
+
+    {{- if $isPost }}
+    <footer class="post-footer">
+        {{- with .GetTerms "tags" }}
+        <p class="tags">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>
+        {{- end }}
+        {{- if and site.Params.article.license.enabled (ne .Params.license false) }}
+        <p class="license">{{ .Params.license | default site.Params.article.license.default | markdownify }}</p>
+        {{- end }}
+        {{- if ne .Lastmod .Date }}
+        <p class="lastmod">最后更新于 {{ .Lastmod | time.Format (site.Params.dateFormat.published | default "2006.01.02") }}</p>
+        {{- end }}
+    </footer>
+    {{- end }}
+</article>
+
+{{- if and site.Params.comments.enabled (ne .Params.comments false) }}{{ partial "comments.html" . }}{{ end }}
+{{- if or .Params.math (and site.Params.article.math (or (strings.Contains .RawContent "$") (strings.Contains .RawContent "\\("))) }}{{ partial "math.html" . }}{{ end }}
+{{ end }}

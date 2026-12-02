@@ -1,0 +1,11 @@
+{{- $src := .Destination | safeURL -}}
+{{- $w := 0 -}}{{- $h := 0 -}}
+{{- with .Page.Resources.GetMatch (printf "%s" .Destination) -}}
+    {{- $src = .RelPermalink -}}
+    {{- if and (ne .MediaType.SubType "svg") (ne .MediaType.SubType "gif") -}}
+        {{- $img := . -}}
+        {{- if gt .Width 1200 }}{{ $img = .Resize "1200x" }}{{ end -}}
+        {{- $src = $img.RelPermalink -}}{{- $w = $img.Width -}}{{- $h = $img.Height -}}
+    {{- end -}}
+{{- end -}}
+<img src="{{ $src }}"{{ with $w }} width="{{ . }}"{{ end }}{{ with $h }} height="{{ . }}"{{ end }} alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">

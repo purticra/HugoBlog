@@ -1,0 +1,13 @@
+<header id="banner">
+    <h2><a href="{{ "/" | relURL }}">{{ .Site.Title }}</a></h2>
+    <nav>
+        <ul>
+            {{ range .Site.Menus.main.ByWeight -}}
+            <li>
+                <a href="{{ .URL }}" title="{{ .Title }}">{{- .Name -}}</a>
+            </li>
+            {{- end }}
+        </ul>
+    </nav>
+    {{ with .Site.Params.description }}<p id="subtitle">{{ . }}</p>{{ end }}
+</header>
