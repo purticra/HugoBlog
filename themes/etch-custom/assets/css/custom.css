@@ -1,4 +1,10 @@
 /* Site overrides on top of Etch */
+main#content a {
+    color: #0550ae;
+}
+main#content ul#posts li a:hover {
+    color: #0969da;
+}
 main#content article header#post-header h1,
 main#content header#list-header h1 {
     font-size: 2.4rem;
@@ -179,6 +185,8 @@ footer#footer a {
 }
 {{ if not (eq .Site.Params.dark "off") -}}
 {{ if not (eq .Site.Params.dark "on") }}@media (prefers-color-scheme: dark) {{ "{" }}{{ end }}
+    main#content a { color: #00b1ed; }
+    main#content ul#posts li a:hover { color: #21c7ff; }
     main#content .post-meta a.category:not([style]) { background: #333; color: #e0e0e0; }
     main#content details#toc, footer.post-footer { border-color: #5c5c5c; }
     #search-input { border-color: #5c5c5c; }
